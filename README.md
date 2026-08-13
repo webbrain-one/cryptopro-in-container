@@ -1,3 +1,5 @@
+
+
 # КриптоПро в Linux контейнере для использования КЭП от ФНС
 
 Описанный подход позволяет пользоваться КЭП от ФНС под любым дистрибутивом Linux.
@@ -10,7 +12,7 @@
 - Разрешить открыть окна в wm приложениям со стороны `xhost +local:`
 - Запустить контейнер из полученного образа 
 ```
-docker run --rm -ti -v `pwd`/:/something -v /run/pcscd/pcscd.comm:/run/pcscd/pcscd.comm -v /tmp/.X11-unix:/tmp/.X11-unix -e DISPLAY=unix"$DISPLAY" cryptopro-in-container:20221213 /bin/bash -i
+docker run --rm -ti -v `pwd`/:/something -v /run/pcscd/pcscd.comm:/run/pcscd/pcscd.comm -v /tmp/.X11-unix:/tmp/.X11-unix -e DISPLAY=unix"$DISPLAY" cryptopro-in-container:first /bin/bash -i
 # Где /run/pcsсd/pcscd.comm сокет для обращений
 # /tmp/.X11-unix доступ к активной сессии
 # DISPLAY переменная определяющая где открывать окна
@@ -29,4 +31,3 @@ Total: SYS: 0.010 sec USR: 0.040 sec UTC: 0.820 sec
 - Копировать публичный сертификат с токена в файл `certmgr -export -dest mine.crt -container '\\.\Aktiv Rutoken ECP 00 00\0c686f35c-328c-0cf8-e404-900dcf68a53'`
 - Установить свой сертификат внутри контейнера `certmgr -install -store uMy -file mine.crt -cont '\\.\Aktiv Rutoken ECP 00 00\0c686f35c-328c-0cf8-e404-900dcf68a53'`
 - Запустить браузер `firefox`
-
